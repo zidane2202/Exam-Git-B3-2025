@@ -1,0 +1,32 @@
+name: Deployment Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Étape spécifique à Python
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11' # La version que tu utilises sur ton PC
+
+      - name: Debut
+        run: echo "Début du déploiement"
+
+      - name: Afficher le secret
+        run: echo "Le token est ${{ secrets.DEPLOY_TOKEN }}"
+
+      # Optionnel : Lancer ton script pour vérifier qu'il n'y a pas d'erreur
+      - name: Verifier app.py
+        run: python app.py
+
+      - name: Fin
+        run: echo "Déploiement terminé par [zidane sontia]"
